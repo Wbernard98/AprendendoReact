@@ -1,0 +1,235 @@
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #e0f2f7; /* Um azul claro suave para o fundo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.product-container {
+  background-color: #ffffff; /* Fundo branco limpo */
+  padding: 40px; /* Mais preenchimento para um visual mais espaçoso */
+  border-radius: 12px; /* Cantos mais arredondados */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.05); /* Sombra mais pronunciada e suave */
+  width: 100%;
+  max-width: 768px; /* Aumentado ligeiramente para mais espaço */
+  box-sizing: border-box;
+  border: 1px solid #e0e0e0; /* Borda sutil */
+}
+
+h1 {
+  font-size: 36px; /* Título maior */
+  font-weight: 700; /* Mais negrito */
+  margin-bottom: 30px;
+  text-align: center;
+  color: #2c3e50; /* Cor de texto mais escura e profissional */
+  letter-spacing: -0.5px; /* Ajuste para melhor leitura */
+}
+
+p {
+  color: #5c6f7c; /* Cor de texto padrão para parágrafos */
+  margin-bottom: 8px;
+  line-height: 1.6; /* Melhor legibilidade */
+}
+
+p[style*="color: red"] { /* Estilo para mensagens de erro */
+  color: #e74c3c !important; /* Vermelho mais vibrante para erros */
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 20px;
+  background-color: #ffebee; /* Fundo suave para o erro */
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ef9a9a;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Mais espaço entre os campos do formulário */
+  margin-bottom: 40px;
+}
+
+form label {
+  display: block;
+  color: #34495e; /* Cor de label mais escura */
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form select,
+form textarea { /* Adicionado textarea aqui */
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08); /* Sombra interna sutil */
+  border: 1px solid #cccccc; /* Borda mais suave */
+  border-radius: 8px; /* Cantos mais arredondados */
+  width: 100%;
+  padding: 12px 15px; /* Mais preenchimento */
+  color: #34495e;
+  line-height: 1.5;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transições suaves */
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form select:focus,
+form textarea:focus {
+  border-color: #3498db; /* Azul primário no foco */
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2); /* Sombra de foco mais suave */
+}
+
+form textarea {
+  min-height: 100px; /* Altura mínima para textarea */
+  resize: vertical; /* Permite redimensionar verticalmente */
+}
+
+form button[type="submit"] {
+  background-color: #3498db; /* Azul primário */
+  color: #fff;
+  font-weight: 700;
+  padding: 14px 20px; /* Mais preenchimento */
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3); /* Sombra para o botão */
+}
+
+form button[type="submit"]:hover {
+  background-color: #2980b9; /* Azul mais escuro no hover */
+  transform: translateY(-2px); /* Efeito de "levantar" */
+  box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+}
+
+hr {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  border: none;
+  border-top: 2px solid #ecf0f1; /* Linha divisória mais clara */
+}
+
+/* Estilos para o filtro de categoria */
+.filter-section { /* Adicionando uma classe para agrupar o filtro */
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.filter-section label {
+  display: inline-block; /* Para alinhar com o select */
+  color: #34495e;
+  font-size: 15px;
+  font-weight: 600;
+  margin-right: 10px;
+}
+
+.filter-section select {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  padding: 10px 15px;
+  color: #34495e;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: #f8f8f8; /* Fundo leve para o select */
+}
+
+.filter-section select:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.2);
+}
+
+/* Estilos para a lista de produtos */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* Mais espaço entre os itens da lista */
+}
+
+li {
+  background-color: #fcfcfc; /* Fundo quase branco para os itens */
+  padding: 20px;
+  border-radius: 10px; /* Cantos mais arredondados */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Sombra mais suave */
+  border: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Transição para hover */
+}
+
+li:hover {
+  transform: translateY(-3px); /* Efeito de "levantar" no hover */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+li strong {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 5px;
+}
+
+li p {
+  font-size: 15px;
+  color: #5c6f7c;
+  margin: 0;
+}
+
+li button { /* Botão de remover */
+  background-color: #e74c3c; /* Vermelho vibrante */
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out, box-shadow 0.3s ease;
+  outline: none;
+  box-shadow: 0 3px 8px rgba(231, 76, 60, 0.3);
+  align-self: flex-end;
+}
+
+li button:hover {
+  background-color: #c0392b; /* Vermelho mais escuro no hover */
+  transform: scale(1.05);
+  box-shadow: 0 5px 12px rgba(231, 76, 60, 0.4);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.mt-6 { /* Mantido para consistência, mas pode ser ajustado */
+  margin-top: 24px;
+}
+
+/* Media Queries para responsividade */
+@media (min-width: 640px) {
+  li {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px; /* Mais preenchimento horizontal em telas maiores */
+  }
+  li button {
+    margin-left: 20px; /* Mais espaçamento entre o texto e o botão */
+  }
+}
